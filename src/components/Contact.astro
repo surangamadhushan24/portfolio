@@ -1,0 +1,192 @@
+---
+import { personalInfo } from '../data/portfolio';
+---
+
+<section id="contact" class="contact-section">
+  <div class="section-header">
+    <span class="section-label">Reach Out</span>
+    <h2>Let's build something solid.</h2>
+    <p class="section-intro">
+      I'm currently considering full-time software engineering roles, backend contracts, and ambitious technical projects. If you value clean architecture, dependable systems, and pragmatic craftsmanship, let's talk.
+    </p>
+  </div>
+
+  <div class="contact-box">
+    <div class="contact-main">
+      <div class="contact-line">
+        <span class="contact-key">Email</span>
+        <a href={`mailto:${personalInfo.email}?subject=Hello%20Suranga%20-%20Engineering%20Inquiry`} class="contact-val email-link">
+          {personalInfo.email}
+        </a>
+      </div>
+      <div class="contact-line">
+        <span class="contact-key">Phone</span>
+        <a href={`tel:${personalInfo.phone.replace(/[\s-]/g, '')}`} class="contact-val">
+          {personalInfo.phone}
+        </a>
+      </div>
+      <div class="contact-line">
+        <span class="contact-key">Location</span>
+        <span class="contact-val">{personalInfo.address}</span>
+      </div>
+    </div>
+
+    <div class="direct-cta no-print">
+      <a href={`mailto:${personalInfo.email}?subject=Engineering%20Opportunity`} class="primary-button">
+        Start a Conversation →
+      </a>
+    </div>
+  </div>
+
+  <footer class="colophon">
+    <div class="colophon-content">
+      <p class="colophon-text">
+        Typeset in <em>Newsreader</em> & <em>Inter</em>. Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> without framework bloat.
+      </p>
+      <div class="colophon-links">
+        <a href={personalInfo.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="c-dot">/</span>
+        <a href={personalInfo.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span class="c-dot">/</span>
+        <a href={personalInfo.socials.medium} target="_blank" rel="noopener noreferrer">Medium</a>
+        <span class="c-dot">/</span>
+        <a href="#about" class="back-to-top">Top ↑</a>
+      </div>
+      <p class="copyright">
+        © {new Date().getFullYear()} Suranga Piyum Madhushan. All rights reserved.
+      </p>
+    </div>
+  </footer>
+</section>
+
+<style>
+  .contact-section {
+    margin-top: 1rem;
+  }
+
+  .contact-section h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-intro {
+    font-size: 1.02rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.75rem;
+  }
+
+  .contact-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 1.75rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .contact-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-line {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: baseline;
+    font-size: 0.95rem;
+  }
+
+  .contact-key {
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .contact-val {
+    color: var(--text-primary);
+  }
+
+  .email-link {
+    font-weight: 500;
+  }
+
+  .direct-cta {
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--border-subtle);
+  }
+
+  .primary-button {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--accent-red);
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 0.55rem 1.15rem;
+    border-radius: 4px;
+    transition: background-color 0.15s ease;
+  }
+
+  .primary-button:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .colophon {
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .colophon-text {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 0.65rem;
+  }
+
+  .colophon-text em {
+    font-family: var(--font-serif);
+  }
+
+  .colophon-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .colophon-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .colophon-links a:hover {
+    color: var(--accent-red);
+    text-decoration: underline;
+  }
+
+  .c-dot {
+    color: var(--border-accent);
+  }
+
+  .copyright {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 600px) {
+    .contact-box {
+      padding: 1.25rem;
+    }
+    .contact-line {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>

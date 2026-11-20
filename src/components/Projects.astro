@@ -1,0 +1,204 @@
+---
+import { projects } from '../data/portfolio';
+---
+
+<section id="projects" class="projects-section">
+  <div class="section-header">
+    <span class="section-label">Selected Software & Systems</span>
+    <p class="section-intro">
+      Web platforms, backend services, and applications engineered with an emphasis on reliable architecture, clean data persistence, and real utility.
+    </p>
+  </div>
+
+  <div class="projects-list">
+    {projects.map((project) => (
+      <article class="project-entry">
+        <header class="project-header">
+          <div class="title-row">
+            <h3 class="project-title">
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                {project.title}
+              </a>
+            </h3>
+            <span class="project-year">{project.year}</span>
+          </div>
+
+          <p class="project-tagline">{project.tagline}</p>
+        </header>
+
+        <p class="project-desc">{project.description}</p>
+
+        <ul class="project-highlights">
+          {project.highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
+        <footer class="project-footer">
+          <div class="tech-stack-pills">
+            {project.technologies.map((tech) => (
+              <span class="tech-pill">{tech}</span>
+            ))}
+          </div>
+          <div class="project-link-action no-print">
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="repo-link">
+              <span>View Source</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </footer>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .projects-section {
+    margin-bottom: 2rem;
+  }
+
+  .section-intro {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .project-entry {
+    padding-bottom: 2.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .project-entry:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .project-header {
+    margin-bottom: 0.65rem;
+  }
+
+  .title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .project-title {
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .project-title a {
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+
+  .project-title a:hover {
+    color: var(--accent-red);
+    text-decoration: underline;
+  }
+
+  .project-year {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .project-tagline {
+    font-size: 0.95rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 0;
+  }
+
+  .project-desc {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    margin-top: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .project-highlights {
+    list-style: none;
+    margin-bottom: 1.25rem;
+    padding-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .project-highlights li {
+    position: relative;
+    padding-left: 1.15rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .project-highlights li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--accent-red);
+  }
+
+  .project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1rem;
+  }
+
+  .tech-stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tech-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    background-color: var(--bg-tag);
+    color: var(--text-secondary);
+    padding: 0.15rem 0.55rem;
+    border-radius: 3px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .repo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .repo-link:hover {
+    color: var(--accent-red);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 600px) {
+    .project-footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

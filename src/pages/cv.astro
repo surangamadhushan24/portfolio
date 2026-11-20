@@ -1,0 +1,240 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { personalInfo, skillsByCategory, projects, experience, education } from '../data/portfolio';
+---
+
+<Layout
+  title={`Curriculum Vitae — ${personalInfo.name}`}
+  description={`Official curriculum vitae for ${personalInfo.name}, Software Engineer.`}
+>
+  <div class="cv-page">
+    <div class="cv-actions no-print">
+      <a href="/" class="back-link">← Return to Portfolio</a>
+      <button onclick="window.print()" class="print-pill">Print / Save as PDF</button>
+    </div>
+
+    <header class="cv-header">
+      <h1 class="cv-name">{personalInfo.name}</h1>
+      <p class="cv-address">{personalInfo.address}</p>
+      <div class="cv-meta-links">
+        <span>Phone: {personalInfo.phone}</span>
+        <span class="sep">|</span>
+        <span>Email: <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a></span>
+      </div>
+      <div class="cv-social-links">
+        <span>GitHub: <a href={personalInfo.socials.github} target="_blank">{personalInfo.socials.github}</a></span>
+        <br />
+        <span>LinkedIn: <a href={personalInfo.socials.linkedin} target="_blank">{personalInfo.socials.linkedin}</a></span>
+        <br />
+        <span>Medium: <a href={personalInfo.socials.medium} target="_blank">{personalInfo.socials.medium}</a></span>
+      </div>
+    </header>
+
+    <section class="cv-section">
+      <h2 class="cv-section-title">SKILLS</h2>
+      <div class="cv-skills-text">
+        {skillsByCategory.map((cat, idx) => (
+          <span>
+            <strong>{cat.category}:</strong> {cat.skills.join(', ')}
+            {idx < skillsByCategory.length - 1 ? ' | ' : ''}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2 class="cv-section-title">EXPERIENCE</h2>
+      {experience.map((exp) => (
+        <div class="cv-item">
+          <div class="cv-item-header">
+            <strong>{exp.role}</strong> — <span class="company-name">{exp.company}</span>
+          </div>
+          <div class="cv-item-sub">({exp.period})</div>
+          <ul class="cv-bullets">
+            {exp.contributions.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="cv-section">
+      <h2 class="cv-section-title">PROJECTS</h2>
+      {projects.map((proj) => (
+        <div class="cv-item">
+          <div class="cv-item-header">
+            <strong>{proj.title}</strong>
+          </div>
+          <div class="cv-item-sub">
+            GitHub Repository: <a href={proj.githubUrl} target="_blank">{proj.title}</a>
+          </div>
+          <div class="cv-item-tech">
+            <em>Technologies: {proj.technologies.join(', ')}</em>
+          </div>
+          <ul class="cv-bullets">
+            {proj.highlights.map((h) => (
+              <li>{h}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="cv-section">
+      <h2 class="cv-section-title">EDUCATION</h2>
+      {education.map((edu) => (
+        <div class="cv-item">
+          <div class="cv-item-header">
+            <strong>{edu.degree}</strong>
+          </div>
+          <div class="cv-item-sub">{edu.institution}</div>
+          {edu.period && <div class="cv-item-period">{edu.period}</div>}
+          {edu.details && <div class="cv-item-details">{edu.details}</div>}
+        </div>
+      ))}
+    </section>
+
+    <footer class="cv-footer">
+      <p>
+        <em>I agree that my personal data will be processed in order to recruit for the position I am applying for. Sincerely, Suranga Madhushan.</em>
+      </p>
+    </footer>
+  </div>
+</Layout>
+
+<style>
+  .cv-page {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  .cv-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .back-link {
+    font-size: 0.88rem;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .print-pill {
+    background: var(--accent-red);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .cv-header {
+    margin-bottom: 2rem;
+  }
+
+  .cv-name {
+    font-size: 2.2rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .cv-address {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+  }
+
+  .cv-meta-links, .cv-social-links {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+  }
+
+  .cv-section {
+    margin-bottom: 2rem;
+  }
+
+  .cv-section-title {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--text-primary);
+    padding-bottom: 0.35rem;
+    margin-bottom: 1rem;
+  }
+
+  .cv-skills-text {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .cv-item {
+    margin-bottom: 1.35rem;
+  }
+
+  .cv-item-header {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+  }
+
+  .cv-item-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .cv-item-tech {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-top: 0.2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .cv-bullets {
+    padding-left: 1.25rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    margin-top: 0.4rem;
+  }
+
+  .cv-bullets li {
+    margin-bottom: 0.3rem;
+  }
+
+  .cv-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  @media print {
+    .cv-actions {
+      display: none !important;
+    }
+    .cv-page {
+      font-size: 10pt;
+    }
+    .cv-section-title {
+      font-size: 10.5pt;
+      margin-bottom: 0.5rem;
+    }
+    .cv-bullets {
+      margin-top: 0.2rem;
+    }
+    .cv-item {
+      margin-bottom: 0.8rem;
+      page-break-inside: avoid;
+    }
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+import { skillsByCategory } from '../data/portfolio';
+---
+
+<section id="stack" class="stack-section">
+  <div class="section-header">
+    <span class="section-label">Toolkit & Technical Stack</span>
+    <p class="section-intro">
+      A collection of languages, frameworks, and storage engines I work with daily to engineer production software.
+    </p>
+  </div>
+
+  <div class="stack-categories">
+    {skillsByCategory.map((category) => (
+      <div class="category-block">
+        <h3 class="category-title">{category.category}</h3>
+        <div class="skills-grid">
+          {category.skills.map((skill) => (
+            <span class="skill-tag">{skill}</span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="philosophy-quote">
+    <blockquote>
+      “Good architecture isn't about assembling every fashionable tool. It's about choosing the right primitives—predictable databases, straightforward REST contracts, robust type safety, and code you can still understand six months later.”
+    </blockquote>
+  </div>
+</section>
+
+<style>
+  .stack-section {
+    margin-bottom: 2rem;
+  }
+
+  .section-intro {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.75rem;
+  }
+
+  .stack-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    margin-bottom: 2rem;
+  }
+
+  .category-block {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px dashed var(--border-subtle);
+  }
+
+  .category-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .category-title {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .skill-tag {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+  }
+
+  .philosophy-quote {
+    padding: 1.35rem 1.6rem;
+    background: var(--bg-card);
+    border-left: 3px solid var(--accent-red);
+    border-radius: 0 6px 6px 0;
+    margin-top: 1.5rem;
+  }
+
+  .philosophy-quote blockquote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .category-block {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,177 @@
+---
+import { personalInfo } from '../data/portfolio';
+---
+
+<section id="about" class="hero-section">
+  <div class="bio-statement">
+    <p class="lead">
+      {personalInfo.statement}
+    </p>
+  </div>
+
+  <div class="coordinates-grid">
+    <div class="coord-item">
+      <span class="coord-label">Location</span>
+      <span class="coord-value">{personalInfo.location}</span>
+    </div>
+    <div class="coord-item">
+      <span class="coord-label">Direct Email</span>
+      <div class="email-copy-wrapper">
+        <a href={`mailto:${personalInfo.email}`} class="coord-link">{personalInfo.email}</a>
+        <button id="copy-email-btn" class="copy-pill no-print" title="Copy email address" aria-label="Copy email">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copy-text">Copy</span>
+        </button>
+      </div>
+    </div>
+    <div class="coord-item">
+      <span class="coord-label">Phone</span>
+      <a href={`tel:${personalInfo.phone.replace(/[\s-]/g, '')}`} class="coord-link">{personalInfo.phone}</a>
+    </div>
+    <div class="coord-item">
+      <span class="coord-label">Dispatches</span>
+      <div class="coord-links">
+        <a href={personalInfo.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="dot">·</span>
+        <a href={personalInfo.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span class="dot">·</span>
+        <a href={personalInfo.socials.medium} target="_blank" rel="noopener noreferrer">Medium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyText = document.getElementById('copy-text');
+  if (copyBtn && copyText) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('surangamadhushan24@gmail.com').then(() => {
+        copyText.textContent = 'Copied!';
+        setTimeout(() => {
+          copyText.textContent = 'Copy';
+        }, 2000);
+      });
+    });
+  }
+</script>
+
+<style>
+  .hero-section {
+    margin-bottom: 2rem;
+  }
+
+  .bio-statement {
+    margin-bottom: 1.85rem;
+  }
+
+  .bio-statement p.lead {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+  }
+
+  .coordinates-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem 1.5rem;
+    padding: 1.25rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+
+  .coord-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .coord-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .coord-value {
+    color: var(--text-secondary);
+  }
+
+  .coord-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .coord-link:hover {
+    color: var(--accent-red);
+    text-decoration: underline;
+  }
+
+  .email-copy-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .copy-pill {
+    background: var(--bg-tag);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 0.15rem 0.45rem;
+    font-size: 0.7rem;
+    font-family: var(--font-sans);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: all 0.15s ease;
+  }
+
+  .copy-pill:hover {
+    background: var(--bg-tag-hover);
+    color: var(--text-primary);
+  }
+
+  .coord-links {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .coord-links a {
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .coord-links a:hover {
+    color: var(--accent-red);
+    text-decoration: underline;
+  }
+
+  .dot {
+    color: var(--border-accent);
+    user-select: none;
+  }
+
+  @media (max-width: 600px) {
+    .coordinates-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding: 1rem;
+    }
+    .bio-statement p.lead {
+      font-size: 1.15rem;
+    }
+  }
+</style>

@@ -1,0 +1,166 @@
+---
+import { writings, personalInfo } from '../data/portfolio';
+---
+
+<section id="writing" class="writing-section">
+  <div class="section-header">
+    <div class="header-split">
+      <span class="section-label">Dispatches & Writing</span>
+      <a href={personalInfo.socials.medium} target="_blank" rel="noopener noreferrer" class="medium-link no-print">
+        <span>Follow on Medium</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      </a>
+    </div>
+    <p class="section-intro">
+      Essays and field notes on backend engineering, virtual reality mechanics, and architectural trade-offs.
+    </p>
+  </div>
+
+  <div class="writing-list">
+    {writings.map((item) => (
+      <article class="writing-item">
+        <header class="writing-header">
+          <h3 class="writing-title">
+            <a href={item.url} target="_blank" rel="noopener noreferrer">
+              {item.title}
+            </a>
+          </h3>
+          <span class="writing-tag">{item.tag}</span>
+        </header>
+
+        <p class="writing-desc">{item.description}</p>
+
+        <div class="writing-meta">
+          <span class="meta-source">Published on Medium</span>
+          <span class="meta-dot">·</span>
+          <a href={item.url} target="_blank" rel="noopener noreferrer" class="read-link">Read article →</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .writing-section {
+    margin-bottom: 2rem;
+  }
+
+  .header-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.25rem;
+  }
+
+  .medium-link {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .medium-link:hover {
+    color: var(--accent-red);
+    text-decoration: underline;
+  }
+
+  .section-intro {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.75rem;
+  }
+
+  .writing-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .writing-item {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .writing-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .writing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .writing-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .writing-title a {
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+
+  .writing-title a:hover {
+    color: var(--accent-red);
+    text-decoration: underline;
+  }
+
+  .writing-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: var(--bg-tag);
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .writing-desc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.65rem;
+  }
+
+  .writing-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+  }
+
+  .meta-source {
+    color: var(--text-muted);
+  }
+
+  .meta-dot {
+    color: var(--border-accent);
+  }
+
+  .read-link {
+    color: var(--accent-red);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .read-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 600px) {
+    .writing-header {
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+  }
+</style>

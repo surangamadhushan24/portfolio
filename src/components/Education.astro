@@ -1,0 +1,83 @@
+---
+import { education } from '../data/portfolio';
+---
+
+<section id="education" class="education-section">
+  <div class="section-header">
+    <span class="section-label">Education & Qualifications</span>
+  </div>
+
+  <div class="education-list">
+    {education.map((item) => (
+      <div class="edu-item">
+        <div class="edu-top-row">
+          <h3 class="edu-degree">{item.degree}</h3>
+          {item.period && <span class="edu-period">{item.period}</span>}
+        </div>
+        <p class="edu-institution">{item.institution}</p>
+        {item.details && <p class="edu-details">{item.details}</p>}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .education-section {
+    margin-bottom: 2rem;
+  }
+
+  .education-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .edu-item {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px dashed var(--border-subtle);
+  }
+
+  .edu-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .edu-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .edu-degree {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .edu-period {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .edu-institution {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--accent-red);
+    margin-bottom: 0.35rem;
+  }
+
+  .edu-details {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 600px) {
+    .edu-top-row {
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+  }
+</style>

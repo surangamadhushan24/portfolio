@@ -22,12 +22,6 @@ import { skillsByCategory } from '../data/portfolio';
       </div>
     ))}
   </div>
-
-  <div class="philosophy-quote">
-    <blockquote>
-      “Good architecture isn't about assembling every fashionable tool. It's about choosing the right primitives—predictable databases, straightforward REST contracts, robust type safety, and code you can still understand six months later.”
-    </blockquote>
-  </div>
 </section>
 
 <style>
@@ -45,7 +39,7 @@ import { skillsByCategory } from '../data/portfolio';
     display: flex;
     flex-direction: column;
     gap: 1.35rem;
-    margin-bottom: 2rem;
+    margin-bottom: 0;
   }
 
   .category-block {
@@ -91,23 +85,6 @@ import { skillsByCategory } from '../data/portfolio';
   .skill-tag:hover {
     border-color: var(--accent-red);
     color: var(--accent-red);
-  }
-
-  .philosophy-quote {
-    padding: 1.35rem 1.6rem;
-    background: var(--bg-card);
-    border-left: 3px solid var(--accent-red);
-    border-radius: 0 6px 6px 0;
-    margin-top: 1.5rem;
-  }
-
-  .philosophy-quote blockquote {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin: 0;
   }
 
   @media (max-width: 600px) {

@@ -6,13 +6,14 @@ import Projects from '../components/Projects.astro';
 import Experience from '../components/Experience.astro';
 import Skills from '../components/Skills.astro';
 import Writing from '../components/Writing.astro';
+import Gallery from '../components/Gallery.astro';
 import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
 import { personalInfo } from '../data/portfolio';
 ---
 
 <Layout
-  title={`${personalInfo.name} — Software Engineer & Backend Craftsman`}
+  title={`${personalInfo.name} — Software Engineer | Java Backend Developer`}
   description={personalInfo.shortBio}
 >
   <Header />
@@ -25,6 +26,8 @@ import { personalInfo } from '../data/portfolio';
   <Skills />
   <hr />
   <Writing />
+  <hr />
+  <Gallery />
   <hr />
   <Education />
   <hr />

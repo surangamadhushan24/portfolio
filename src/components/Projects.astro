@@ -11,16 +11,22 @@ import { projects } from '../data/portfolio';
   </div>
 
   <div class="projects-list">
-    {projects.map((project) => (
+    {projects.map((project) => {
+      const primaryUrl = project.githubUrl || project.youtubeUrl;
+      return (
       <article class="project-entry">
         <header class="project-header">
           <div class="title-row">
             <h3 class="project-title">
-              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                {project.title}
-              </a>
+              {primaryUrl ? (
+                <a href={primaryUrl} target="_blank" rel="noopener noreferrer">
+                  {project.title}
+                </a>
+              ) : (
+                <span>{project.title}</span>
+              )}
             </h3>
-            <span class="project-year">{project.year}</span>
+            <span class="project-year">{project.year || project.category}</span>
           </div>
 
           <p class="project-tagline">{project.tagline}</p>
@@ -34,6 +40,17 @@ import { projects } from '../data/portfolio';
           ))}
         </ul>
 
+        {project.images && project.images.length > 0 && (
+          <div class={`project-media-grid ${project.images.length === 1 ? 'single' : ''}`}>
+            {project.images.map((img) => (
+              <figure class="project-figure">
+                <img src={img.src} alt={img.alt} loading="lazy" />
+                {img.caption && <figcaption>{img.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
+
         <footer class="project-footer">
           <div class="tech-stack-pills">
             {project.technologies.map((tech) => (
@@ -41,18 +58,29 @@ import { projects } from '../data/portfolio';
             ))}
           </div>
           <div class="project-link-action no-print">
-            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="repo-link">
-              <span>View Source</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
+            {project.youtubeUrl && (
+              <a href={project.youtubeUrl} target="_blank" rel="noopener noreferrer" class="repo-link video-link">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span>Watch Demo</span>
+              </a>
+            )}
+            {project.githubUrl && (
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="repo-link">
+                <span>View Source</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            )}
           </div>
         </footer>
       </article>
-    ))}
+      );
+    })}
   </div>
 </section>
 
@@ -180,6 +208,12 @@ import { projects } from '../data/portfolio';
     border: 1px solid var(--border-subtle);
   }
 
+  .project-link-action {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
   .repo-link {
     display: inline-flex;
     align-items: center;
@@ -190,12 +224,51 @@ import { projects } from '../data/portfolio';
     text-decoration: none;
   }
 
+  .video-link {
+    color: var(--accent-red);
+  }
+
   .repo-link:hover {
     color: var(--accent-red);
     text-decoration: underline;
   }
 
+  .project-media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-media-grid.single {
+    grid-template-columns: 1fr;
+  }
+
+  .project-figure {
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--bg-card);
+  }
+
+  .project-figure img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+
+  .project-figure figcaption {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-subtle);
+  }
+
   @media (max-width: 600px) {
+    .project-media-grid {
+      grid-template-columns: 1fr;
+    }
     .project-footer {
       flex-direction: column;
       align-items: flex-start;

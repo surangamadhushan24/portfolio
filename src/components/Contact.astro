@@ -40,9 +40,6 @@ import { personalInfo } from '../data/portfolio';
 
   <footer class="colophon">
     <div class="colophon-content">
-      <p class="colophon-text">
-        Typeset in <em>Newsreader</em> & <em>Inter</em>. Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> without framework bloat.
-      </p>
       <div class="colophon-links">
         <a href={personalInfo.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         <span class="c-dot">/</span>
@@ -140,16 +137,6 @@ import { personalInfo } from '../data/portfolio';
     border-top: 1px solid var(--border-subtle);
     font-size: 0.82rem;
     color: var(--text-muted);
-  }
-
-  .colophon-text {
-    font-size: 0.84rem;
-    color: var(--text-muted);
-    margin-bottom: 0.65rem;
-  }
-
-  .colophon-text em {
-    font-family: var(--font-serif);
   }
 
   .colophon-links {

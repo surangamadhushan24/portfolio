@@ -65,7 +65,7 @@ export const personalInfo = {
   email: "surangamadhushan24@gmail.com",
   phone: "071 438 6286",
   // Place your portrait in public/images/profile.jpg and set avatar to "/images/profile.jpg"
-  avatar: "public/images/profile.jpg",
+  avatar: "/images/profile.jpg",
   avatarAlt: "Suranga Piyum Madhushan portrait",
   socials: {
     github: "https://github.com/surangamadhushan24",

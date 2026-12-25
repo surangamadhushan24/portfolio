@@ -98,17 +98,30 @@ import { projects } from '../data/portfolio';
   .projects-list {
     display: flex;
     flex-direction: column;
-    gap: 2.25rem;
+    counter-reset: project;
+    gap: 0;
   }
 
   .project-entry {
-    padding-bottom: 2.25rem;
-    border-bottom: 1px solid var(--border-subtle);
+    counter-increment: project;
+    position: relative;
+    padding: 1.75rem 0 2rem 3.5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .project-entry::before {
+    content: "0" counter(project);
+    position: absolute;
+    left: 0;
+    top: 1.95rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-red);
+    letter-spacing: 0.04em;
   }
 
   .project-entry:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .project-header {
@@ -266,6 +279,12 @@ import { projects } from '../data/portfolio';
   }
 
   @media (max-width: 600px) {
+    .project-entry {
+      padding: 1.35rem 0 1.75rem 2.25rem;
+    }
+    .project-entry::before {
+      top: 1.55rem;
+    }
     .project-media-grid {
       grid-template-columns: 1fr;
     }

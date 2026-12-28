@@ -56,8 +56,6 @@ import { personalInfo } from '../data/portfolio';
     <span class="sep">/</span>
     <a href="#writing">Writing</a>
     <span class="sep">/</span>
-    <a href="#gallery">Gallery</a>
-    <span class="sep">/</span>
     <a href="#contact">Contact</a>
     <span class="sep">/</span>
     <a href="/cv">CV</a>
@@ -182,8 +180,14 @@ import { personalInfo } from '../data/portfolio';
     gap: 0.65rem;
     font-size: 0.88rem;
     font-family: var(--font-sans);
-    padding-top: 0.75rem;
-    border-top: 1px dashed var(--border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 0.75rem 0;
+    background: color-mix(in srgb, var(--bg-page) 94%, transparent);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    backdrop-filter: blur(12px);
   }
 
   .nav-links a {
